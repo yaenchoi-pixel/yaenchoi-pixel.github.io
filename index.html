@@ -86,7 +86,10 @@ section{position:relative;padding:58px 28px;text-align:center}
 .btn--wide{width:100%}
 
 /* ================= COVER ================= */
-.cover{padding:56px 0 60px;display:flex;flex-direction:column;justify-content:flex-start}
+.cover{padding:40px 0 48px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+/* 첫 화면만 보이게: 터치 전에는 2페이지부터 감춤 → 터치하면 스르륵 나타남 */
+html.cover-lock .cover~*{opacity:0;transition:none}
+html.cover-open .cover~*{opacity:1;transition:opacity .9s ease}
 .cover__of{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
 .cover__script{margin-top:20px;font-family:var(--script);font-size:31px;line-height:1.35;letter-spacing:.01em}
 .cover__script span{display:block}
@@ -1042,9 +1045,9 @@ function startInvite(){requestAnimationFrame(()=>setTimeout(()=>document.body.cl
 /* 첫 페이지: 요소가 차례로 떠오른 뒤, 한 번 터치(또는 위로 밀기)하면 2페이지로 내려가며 스크롤이 풀림 */
 function lockCover(){
   if(location.hash||/[?&]go=map/.test(location.search)||scrollY>40) return;
-  const html=document.documentElement; html.style.overflow="hidden"; document.body.style.overflow="hidden";
+  const html=document.documentElement; html.classList.add("cover-lock"); html.style.overflow="hidden"; document.body.style.overflow="hidden";
   let done=false,y0=null;
-  const go=()=>{if(done)return;done=true;html.style.overflow="";document.body.style.overflow="";
+  const go=()=>{if(done)return;done=true;html.classList.add("cover-open");html.classList.remove("cover-lock");html.style.overflow="";document.body.style.overflow="";
     const nx=$("cover").nextElementSibling; (nx&&nx.nextElementSibling||nx).scrollIntoView({behavior:"smooth",block:"start"});
     off()};
   const onClick=e=>{if(e.target.closest("#bgm,a,button"))return;go()};
