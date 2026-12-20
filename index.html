@@ -561,7 +561,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 const WEDDING={y:2027,m:3,d:13,h:12,min:0};
 const ADDRESS="부산 영도구 영봉길 110 제일영도교회";
 /* 보여 줄 순서 (파일 번호) — 순서를 바꾸려면 이 숫자만 바꾸면 돼요 */
-const ORDER=[12,1,3,4,2,5,6,7,8,9,10,11,13,14];
+const ORDER=[12,1,5,2,7,6,3,9,11,8,10,4,13,14];
 const PHOTOS=ORDER.map(n=>`photos/${String(n).padStart(2,"0")}.jpg?v=1220d`);          /* 갤러리 큰 사진 */
 const THUMBS=PHOTOS.map(p=>p.replace(".jpg","_t.jpg"));                                           /* 아래 작은 사진 */
 /* 계좌: holder(예금주)가 이름과 다르면 화면에 '예금주'가 따로 표시됩니다. */
