@@ -234,7 +234,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 .info__card h4{margin:0;font-size:15.5px;font-weight:700}
 .info__head{display:flex;flex-direction:column;align-items:center;gap:12px}
 .info__ico{width:104px;height:81px;display:block}
-.info__head span,.wreath .hl{position:relative;display:inline-block;line-height:1.35;padding:0 3px 1px;background:linear-gradient(var(--sky),var(--sky)) no-repeat left bottom/100% 13px}
+.info__head span,.wreath .hl,.loc__wh .hl{position:relative;display:inline-block;line-height:1.35;padding:0 3px 1px;background:linear-gradient(var(--sky),var(--sky)) no-repeat left bottom/100% 13px}
 .wreath p b{font-weight:700}
 .info__card p{margin:12px 0 0;font-size:15px;line-height:2.05}
 .info__card b{font-weight:700}
@@ -289,6 +289,9 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 
 /* ================= GIFT ================= */
 .wreath{margin:-6px 0 30px}
+.loc__wh{margin:26px 0 6px;font-family:var(--serif);font-size:15.5px;font-weight:700}
+.loc__wreath{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink)}
+.loc__wreath b{font-weight:700}
 .wreath h4{margin:0 0 8px;font-size:15.5px;font-weight:700}
 .wreath p{margin:0;font-size:15px;line-height:2}
 .acc+.acc{margin-top:10px}
@@ -398,7 +401,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 
   <!-- ================= PHOTO + VERSE ================= -->
   <section class="hero">
-    <div class="hero__photo fade"><img src="photos/hero.jpg?v=1220" alt="손을 흔드는 신랑 신부" /></div>
+    <div class="hero__photo fade"><img src="photos/hero.jpg?v=1220c" alt="손을 흔드는 신랑 신부" /></div>
     <div class="verse fade">
       <p class="verse__text" data-hand>그런즉 믿음, 소망, 사랑,<br/>이 세 가지는 항상 있을 것인데<br/>그 중의 제일은 사랑이라.</p>
       <div class="verse__src">고린도전서 13장 13절</div>
@@ -463,6 +466,8 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
       <div class="loc__addr">부산 영도구 영봉길 110
         <button class="loc__copy" id="copyAddr" aria-label="주소 복사"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="2" width="9" height="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 5v9h8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
       </div>
+      <h4 class="loc__wh"><span class="hl">화환 안내</span></h4>
+      <p class="loc__wreath">축하의 마음만 감사히 받겠습니다.<br/><b>화환은 정중히 사양합니다.</b></p>
     </div>
     <div class="map fade" id="mapBox"><svg id="mapSvg" viewBox="0 0 334 236" role="img" aria-label="제일영도교회 약도"></svg></div>
     <div class="mapbtns fade">
@@ -506,7 +511,6 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
   <section class="gift">
     <svg class="gift__dove fade" id="doveArt" viewBox="20 2 100 88" aria-hidden="true"></svg>
     <h2 class="gift__title fade">마음 전하실 곳</h2>
-    <div class="wreath fade"><h4><span class="hl">화환 안내</span></h4><p>축하의 마음만 감사히 받겠습니다.<br/><b>화환은 정중히 사양합니다.</b></p></div>
     <div class="acc fade" id="accGroom"></div>
     <div class="acc fade" id="accBride"></div>
   </section>
@@ -553,7 +557,7 @@ mark{background:linear-gradient(transparent 55%,var(--sky) 55%);color:inherit;pa
 /* ============ 기본 정보 ============ */
 const WEDDING={y:2027,m:3,d:13,h:12,min:0};
 const ADDRESS="부산 영도구 영봉길 110 제일영도교회";
-const PHOTOS=Array.from({length:14},(_,i)=>`photos/${String(i+1).padStart(2,"0")}.jpg?v=1220`);          /* 갤러리 큰 사진 */
+const PHOTOS=Array.from({length:14},(_,i)=>`photos/${String(i+1).padStart(2,"0")}.jpg?v=1220c`);          /* 갤러리 큰 사진 */
 const THUMBS=PHOTOS.map(p=>p.replace(".jpg","_t.jpg"));                                           /* 아래 작은 사진 */
 /* 계좌: holder(예금주)가 이름과 다르면 화면에 '예금주'가 따로 표시됩니다. */
 const ACCOUNTS={
