@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>
+/* 최신 버전 자동 확인: 휴대폰이 예전 화면을 기억하고 있으면 한 번 새로 불러옴 */
+window.__BUILD__="20261221a";
+(function(){try{
+  fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/__BUILD__="([0-9a-z]+)"/);
+    if(m&&m[1]!==window.__BUILD__&&!sessionStorage.getItem("rl_"+m[1])){
+      sessionStorage.setItem("rl_"+m[1],"1");
+      var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href);
+    }
+  }).catch(function(){});
+}catch(e){}})();
+</script>
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <title>한결♥예은</title>
